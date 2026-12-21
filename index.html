@@ -245,8 +245,8 @@ const FONTS=[
 const PAL=["#413002","#97673a","#c59557","#545454","#f48b9a","#e8452c","#0b7fc2","#1a9e4b","#8f3fd1","#f2b705","#ffffff","#111111"];
 const BGS=["#ffe4e4","#fff6f4","#fde7c8","#e6f2ff","#e7f6ea","#efe6ff","#fffbe0","#545454","#413002","#1d2d44"];
 const SL=[["es","目の大きさ",80,190],["gap","目の間隔",70,150],["hs","「人」の大きさ",60,210],["hy","「人」の高さ",-50,70],["tilt","首かしげ",-25,25]];
-const TG=[["ears","耳"],["whisk","ヒゲ"],["cheek","ほっぺ"],["mirror","右目を反転"],["blink","まばたき"]];
-const DEF={font:0,no:"#413002",hito:"#97673a",bg:"#ffe4e4",es:130,gap:104,hs:140,hy:6,tilt:0,round:60,ears:true,whisk:false,cheek:false,mirror:false,blink:true,name:""};
+const TG=[["ears","耳"],["whisk","ヒゲ"],["cheek","ほっぺ"],["mirrorL","左目を反転"],["mirror","右目を反転"],["blink","まばたき"]];
+const DEF={font:0,no:"#413002",hito:"#97673a",bg:"#ffe4e4",es:130,gap:104,hs:140,hy:6,tilt:0,round:60,ears:true,whisk:false,cheek:false,mirrorL:false,mirror:false,blink:true,name:""};
 let S={...DEF},hist=[],favs=[];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -260,7 +260,7 @@ function parts(s){
   if(s.whisk){const y=ey+s.es*.5+12,x0=s.hs*.34+14,L=92;
     P.push({k:"path",d:[-1,1].map(d=>`M${200+d*x0} ${y} L${200+d*(x0+L)} ${y-12} M${200+d*x0} ${y+16} L${200+d*(x0+L)} ${y+26}`).join(" "),stroke:s.no,sw:6})}
   const ty=ey+s.es*.36;
-  P.push({k:"text",ch:"の",x:lx,y:ty,size:s.es,fill:s.no,f,w,eye:1},{k:"text",ch:"の",x:rx,y:ty,size:s.es,fill:s.no,f,w,eye:1,flip:s.mirror},
+  P.push({k:"text",ch:"の",x:lx,y:ty,size:s.es,fill:s.no,f,w,eye:1,flip:s.mirrorL},{k:"text",ch:"の",x:rx,y:ty,size:s.es,fill:s.no,f,w,eye:1,flip:s.mirror},
     {k:"text",ch:"人",x:200,y:hyY,size:s.hs,fill:s.hito,f,w});
   return P;
 }
@@ -329,7 +329,7 @@ $("undo").onclick=()=>{if(hist.length){S=hist.pop();paint()}};
 $("reset").onclick=()=>set({...DEF,name:S.name});
 const pick=a=>a[Math.floor(Math.random()*a.length)],rn=(a,z)=>Math.round(a+Math.random()*(z-a));
 $("rand").onclick=()=>{let no=pick(PAL),hito=pick(PAL),bg=pick(BGS);while(no===bg)no=pick(PAL);while(hito===bg)hito=pick(PAL);
-  set({font:rn(0,FONTS.length-1),no,hito,bg,es:rn(100,170),gap:rn(85,130),hs:rn(100,180),hy:rn(-15,40),tilt:rn(-12,12),ears:Math.random()<.7,whisk:Math.random()<.5,cheek:Math.random()<.4,mirror:Math.random()<.3})};
+  set({font:rn(0,FONTS.length-1),no,hito,bg,es:rn(100,170),gap:rn(85,130),hs:rn(100,180),hy:rn(-15,40),tilt:rn(-12,12),ears:Math.random()<.7,whisk:Math.random()<.5,cheek:Math.random()<.4,mirrorL:Math.random()<.15,mirror:Math.random()<.3})};
 function drawFavs(){
   $("favs").innerHTML=favs.map((f,i)=>`<figure><button class="open" type="button" data-i="${i}" aria-label="${esc(f.name||"名なしのネコ")}をひらく"><svg viewBox="0 0 400 400">${catSVG(f)}</svg></button><figcaption>${esc(f.name||"名なしのネコ")}</figcaption><button class="del" type="button" data-d="${i}" aria-label="削除">×</button></figure>`).join("");
   $("favempty").hidden=favs.length>0;
