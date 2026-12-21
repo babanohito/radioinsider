@@ -67,7 +67,10 @@ nav .links a:hover{background:var(--card);color:var(--no)}
 .acts button{background:var(--bg);color:var(--no)}
 .acts .main{background:var(--hito);color:#fff}
 .panel{display:grid;gap:22px}
-.panel h3{font-size:17px;color:var(--no);margin-bottom:10px}
+.tool summary{list-style:none;cursor:pointer;font-size:17px;font-weight:800;color:var(--no);margin-bottom:10px;display:flex;align-items:center;gap:8px;min-height:32px}
+.tool summary::-webkit-details-marker{display:none}
+.tool summary::after{content:"";width:8px;height:8px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:-4px 0 0 4px;transition:transform .2s}
+.tool[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .fonts button{background:var(--card);color:var(--no);border-radius:14px;font-weight:400;font-size:26px;padding:6px 4px;min-height:58px;border:2px solid transparent;line-height:1.1}
 .fonts button[aria-pressed=true]{border-color:var(--hito);background:var(--bg)}
@@ -92,7 +95,19 @@ nav .links a:hover{background:var(--card);color:var(--no)}
 .favs figcaption{font-size:14px;font-weight:800;text-align:center;padding-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .favs .del{position:absolute;top:2px;right:2px;min-height:36px;width:36px;padding:0;background:var(--card);color:var(--sub);font-size:18px}
 .empty{color:var(--sub);font-size:15px;margin-top:10px}
-@media(max-width:820px){.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+@media(max-width:820px){
+  .studio{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .stage{display:contents}
+  .pic{position:sticky;top:57px;z-index:3;background:var(--bg2);padding:8px 0 10px;box-shadow:0 10px 14px -12px rgba(90,40,20,.35)}
+  .pic svg{width:min(100%,28svh);margin:0 auto}
+  .panel{order:2;gap:8px}
+  .tool{background:var(--card);border-radius:18px;padding:4px 14px}
+  .tool summary{margin:0;min-height:48px;justify-content:space-between}
+  .tool[open]{padding-bottom:14px}
+  .tool[open] summary{margin-bottom:6px}
+  .stage .nm{order:3;margin-top:4px}
+  .acts{order:4;margin-top:0}
+}
 
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
@@ -174,7 +189,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);text-align:cen
   </div>
   <div class="studio">
     <div class="stage">
-      <svg id="big" viewBox="0 0 400 400" role="img" aria-label="作ったネコの顔"></svg>
+      <div class="pic"><svg id="big" viewBox="0 0 400 400" role="img" aria-label="作ったネコの顔"></svg></div>
       <div class="nm"><input id="catname" maxlength="16" placeholder="ネコの名前" aria-label="ネコの名前"></div>
       <div class="acts">
         <button class="main" id="save" type="button">お気に入りに保存</button>
@@ -186,10 +201,10 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);text-align:cen
       </div>
     </div>
     <div class="panel">
-      <div><h3>書体</h3><div class="fonts" id="fonts"></div></div>
-      <div><h3>色</h3><div class="colors" id="colors"></div></div>
-      <div><h3>かたち</h3><div class="sliders" id="sliders"></div></div>
-      <div><h3>かざり</h3><div class="toggles" id="toggles"></div></div>
+      <details class="tool" open><summary>書体</summary><div class="fonts" id="fonts"></div></details>
+      <details class="tool" open><summary>色</summary><div class="colors" id="colors"></div></details>
+      <details class="tool" open><summary>かたち</summary><div class="sliders" id="sliders"></div></details>
+      <details class="tool" open><summary>かざり</summary><div class="toggles" id="toggles"></div></details>
     </div>
   </div>
   <div class="fav">
@@ -364,6 +379,17 @@ $("list").innerHTML=EPS.map(([n,t,d,m,tags,id])=>{const [y,mo,da]=d.split("-").m
 addEventListener("claude:export",e=>e.detail.setRows("#list",EPS.map(([n,t,d,m,tags,id])=>({回:n,タイトル:t,配信日:d,長さ:m,話題:tags,URL:`https://hiroshimafm.podcast.sonicbowl.cloud/podcast/936e4cc2-1003-485a-85e5-8e0e2fff8310/episode/${id}/`}))));
 
 drawFavs();
+
+/* スマホでは項目を閉じておき、開くのは1つだけ。開いた項目はネコの下にくるようにスクロール */
+const narrow=matchMedia("(max-width:820px)"),tools=[...document.querySelectorAll(".tool")];
+const setTools=()=>tools.forEach(d=>d.open=!narrow.matches);
+setTools();narrow.addEventListener("change",setTools);
+tools.forEach(d=>d.addEventListener("toggle",()=>{
+  if(!narrow.matches||!d.open)return;
+  tools.forEach(o=>{if(o!==d)o.open=false});
+  requestAnimationFrame(()=>{const top=document.querySelector(".pic").getBoundingClientRect().bottom+6;
+    scrollBy({top:d.getBoundingClientRect().top-top,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+}));
 const start=d=>{if(d?.S)S={...DEF,...d.S};if(d?.hist)hist=d.hist;paint()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 document.fonts?.ready.then(paint);
