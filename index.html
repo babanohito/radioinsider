@@ -253,7 +253,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 try{favs=JSON.parse(localStorage.getItem("nohito-cats")||"[]")}catch(e){favs=[]}
 
-const MOUTHS=[["none","なし"],["omega","ω"],["bero","ω＋ベロ"],["smile","にっこり"],["maru","まる"],["agape","あんぐり"]];
+const MOUTHS=[["none","なし"],["u","U"],["han","半円"],["bero","ベロ"],["smile","にっこり"],["kiba","キバ"],["he","への字"],["omega","ω"]];
 function parts(s){
   const [f,w]=FONTS[s.font]||FONTS[0],lx=200-s.gap,rx=200+s.gap,ey=212,hyY=ey+s.hy+s.hs*.42,P=[];
   if(s.ears)P.push({k:"path",d:`M${lx-58} 136 L${lx-42} 62 L${lx+16} 112 Z M${rx+58} 136 L${rx+42} 62 L${rx-16} 112 Z`,fill:s.no,stroke:s.no,sw:12},
@@ -264,13 +264,18 @@ function parts(s){
   const ty=ey+s.es*.36;
   P.push({k:"text",ch:"の",x:lx,y:ty,size:s.es,fill:s.no,f,w,eye:1},{k:"text",ch:"の",x:rx,y:ty,size:s.es,fill:s.no,f,w,eye:1,flip:s.mirror},
     {k:"text",ch:"人",x:200,y:hyY,size:s.hs,fill:s.hito,f,w});
-  const m=s.mouth,y0=hyY+s.hs*.05,u=s.hs*.2,sw=Math.max(5,s.hs*.05);
-  if(m==="omega"||m==="bero"){
-    if(m==="bero")P.push({k:"path",d:`M${200-u*.55} ${y0+u*.5} L${200-u*.55} ${y0+u*1.1} A${u*.55} ${u*.55} 0 0 0 ${200+u*.55} ${y0+u*1.1} L${200+u*.55} ${y0+u*.5} Z`,fill:"#f48b9a"});
-    P.push({k:"path",d:`M${200-u*1.5} ${y0} Q${200-u*1.5} ${y0+u*1.2} ${200-u*.75} ${y0+u*1.2} Q200 ${y0+u*1.2} 200 ${y0+u*.2} Q200 ${y0+u*1.2} ${200+u*.75} ${y0+u*1.2} Q${200+u*1.5} ${y0+u*1.2} ${200+u*1.5} ${y0}`,stroke:s.hito,sw})}
-  if(m==="smile")P.push({k:"path",d:`M${200-u*1.6} ${y0+u*.1} Q200 ${y0+u*1.9} ${200+u*1.6} ${y0+u*.1}`,stroke:s.hito,sw});
-  if(m==="maru")P.push({k:"ell",cx:200,cy:y0+u*.75,rx:u*.62,ry:u*.62,stroke:s.hito,sw});
-  if(m==="agape")P.push({k:"ell",cx:200,cy:y0+u*.95,rx:u*.8,ry:u*1,fill:s.no},{k:"ell",cx:200,cy:y0+u*1.45,rx:u*.5,ry:u*.36,fill:"#f48b9a"});
+  const m=s.mouth,y0=hyY+s.hs*.05,u=s.hs*.2,sw=Math.max(5,s.hs*.05),X=200,R="#e2574c";
+  const line=d=>P.push({k:"path",d,stroke:s.hito,sw});
+  if(m==="u")line(`M${X-u*.7} ${y0} C${X-u*.7} ${y0+u*1.5} ${X+u*.7} ${y0+u*1.5} ${X+u*.7} ${y0}`);
+  if(m==="han"){P.push({k:"path",d:`M${X-u} ${y0+u*.15} L${X+u} ${y0+u*.15} A${u} ${u} 0 0 1 ${X-u} ${y0+u*.15} Z`,fill:s.no,stroke:s.no,sw:sw*.6},
+    {k:"path",d:`M${X-u*.62} ${y0+u*.95} Q${X} ${y0+u*.45} ${X+u*.62} ${y0+u*.95} A${u*.85} ${u*.85} 0 0 1 ${X-u*.62} ${y0+u*.95} Z`,fill:R})}
+  if(m==="bero"){P.push({k:"path",d:`M${X-u*.42} ${y0+u*.7} L${X-u*.42} ${y0+u*1.45} A${u*.42} ${u*.42} 0 0 0 ${X+u*.42} ${y0+u*1.45} L${X+u*.42} ${y0+u*.7} Z`,fill:R});
+    line(`M${X-u*.75} ${y0} C${X-u*.75} ${y0+u*1.3} ${X+u*.75} ${y0+u*1.3} ${X+u*.75} ${y0}`)}
+  if(m==="smile")line(`M${X-u*1.2} ${y0+u*.2} Q${X} ${y0+u*1.8} ${X+u*1.2} ${y0+u*.2}`);
+  if(m==="kiba"){line(`M${X-u*1.1} ${y0+u*.1} Q${X} ${y0+u*1.6} ${X+u*1.1} ${y0+u*.1}`);
+    P.push({k:"path",d:[-1,1].map(d=>`M${X+d*u*.6-u*.2} ${y0+u*.72} L${X+d*u*.6+u*.2} ${y0+u*.72} L${X+d*u*.6} ${y0+u*1.4} Z`).join(" "),fill:"#fff",stroke:s.hito,sw:sw*.45})}
+  if(m==="he")line(`M${X-u*1.1} ${y0+u*.95} Q${X} ${y0-u*.15} ${X+u*1.1} ${y0+u*.95}`);
+  if(m==="omega")line(`M${X-u*1.4} ${y0} Q${X-u*1.4} ${y0+u*1.1} ${X-u*.7} ${y0+u*1.1} Q${X} ${y0+u*1.1} ${X} ${y0+u*.2} Q${X} ${y0+u*1.1} ${X+u*.7} ${y0+u*1.1} Q${X+u*1.4} ${y0+u*1.1} ${X+u*1.4} ${y0}`);
   return P;
 }
 function catSVG(s){
