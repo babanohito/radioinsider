@@ -189,7 +189,6 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);text-align:cen
       <div><h3>書体</h3><div class="fonts" id="fonts"></div></div>
       <div><h3>色</h3><div class="colors" id="colors"></div></div>
       <div><h3>かたち</h3><div class="sliders" id="sliders"></div></div>
-      <div><h3>くち</h3><div class="toggles" id="mouths"></div></div>
       <div><h3>かざり</h3><div class="toggles" id="toggles"></div></div>
     </div>
   </div>
@@ -247,13 +246,12 @@ const PAL=["#413002","#97673a","#c59557","#545454","#f48b9a","#e8452c","#0b7fc2"
 const BGS=["#ffe4e4","#fff6f4","#fde7c8","#e6f2ff","#e7f6ea","#efe6ff","#fffbe0","#545454","#413002","#1d2d44"];
 const SL=[["es","目の大きさ",80,190],["gap","目の間隔",70,150],["hs","「人」の大きさ",60,210],["hy","「人」の高さ",-50,70],["tilt","首かしげ",-25,25]];
 const TG=[["ears","耳"],["whisk","ヒゲ"],["cheek","ほっぺ"],["mirror","右目を反転"],["blink","まばたき"]];
-const DEF={font:0,no:"#413002",hito:"#97673a",bg:"#ffe4e4",es:130,gap:104,hs:140,hy:6,tilt:0,round:60,ears:true,whisk:false,cheek:false,mouth:"none",mirror:false,blink:true,name:""};
+const DEF={font:0,no:"#413002",hito:"#97673a",bg:"#ffe4e4",es:130,gap:104,hs:140,hy:6,tilt:0,round:60,ears:true,whisk:false,cheek:false,mirror:false,blink:true,name:""};
 let S={...DEF},hist=[],favs=[];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 try{favs=JSON.parse(localStorage.getItem("nohito-cats")||"[]")}catch(e){favs=[]}
 
-const MOUTHS=[["none","なし"],["u","U"],["han","半円"],["bero","ベロ"],["smile","にっこり"],["kiba","キバ"],["he","への字"],["omega","ω"]];
 function parts(s){
   const [f,w]=FONTS[s.font]||FONTS[0],lx=200-s.gap,rx=200+s.gap,ey=212,hyY=ey+s.hy+s.hs*.42,P=[];
   if(s.ears)P.push({k:"path",d:`M${lx-58} 136 L${lx-42} 62 L${lx+16} 112 Z M${rx+58} 136 L${rx+42} 62 L${rx-16} 112 Z`,fill:s.no,stroke:s.no,sw:12},
@@ -264,18 +262,6 @@ function parts(s){
   const ty=ey+s.es*.36;
   P.push({k:"text",ch:"の",x:lx,y:ty,size:s.es,fill:s.no,f,w,eye:1},{k:"text",ch:"の",x:rx,y:ty,size:s.es,fill:s.no,f,w,eye:1,flip:s.mirror},
     {k:"text",ch:"人",x:200,y:hyY,size:s.hs,fill:s.hito,f,w});
-  const m=s.mouth,y0=hyY+s.hs*.05,u=s.hs*.2,sw=Math.max(5,s.hs*.05),X=200,R="#e2574c";
-  const line=d=>P.push({k:"path",d,stroke:s.hito,sw});
-  if(m==="u")line(`M${X-u*.7} ${y0} C${X-u*.7} ${y0+u*1.5} ${X+u*.7} ${y0+u*1.5} ${X+u*.7} ${y0}`);
-  if(m==="han"){P.push({k:"path",d:`M${X-u} ${y0+u*.15} L${X+u} ${y0+u*.15} A${u} ${u} 0 0 1 ${X-u} ${y0+u*.15} Z`,fill:s.no,stroke:s.no,sw:sw*.6},
-    {k:"path",d:`M${X-u*.62} ${y0+u*.95} Q${X} ${y0+u*.45} ${X+u*.62} ${y0+u*.95} A${u*.85} ${u*.85} 0 0 1 ${X-u*.62} ${y0+u*.95} Z`,fill:R})}
-  if(m==="bero"){P.push({k:"path",d:`M${X-u*.42} ${y0+u*.7} L${X-u*.42} ${y0+u*1.45} A${u*.42} ${u*.42} 0 0 0 ${X+u*.42} ${y0+u*1.45} L${X+u*.42} ${y0+u*.7} Z`,fill:R});
-    line(`M${X-u*.75} ${y0} C${X-u*.75} ${y0+u*1.3} ${X+u*.75} ${y0+u*1.3} ${X+u*.75} ${y0}`)}
-  if(m==="smile")line(`M${X-u*1.2} ${y0+u*.2} Q${X} ${y0+u*1.8} ${X+u*1.2} ${y0+u*.2}`);
-  if(m==="kiba"){line(`M${X-u*1.1} ${y0+u*.1} Q${X} ${y0+u*1.6} ${X+u*1.1} ${y0+u*.1}`);
-    P.push({k:"path",d:[-1,1].map(d=>`M${X+d*u*.6-u*.2} ${y0+u*.72} L${X+d*u*.6+u*.2} ${y0+u*.72} L${X+d*u*.6} ${y0+u*1.4} Z`).join(" "),fill:"#fff",stroke:s.hito,sw:sw*.45})}
-  if(m==="he")line(`M${X-u*1.1} ${y0+u*.95} Q${X} ${y0-u*.15} ${X+u*1.1} ${y0+u*.95}`);
-  if(m==="omega")line(`M${X-u*1.4} ${y0} Q${X-u*1.4} ${y0+u*1.1} ${X-u*.7} ${y0+u*1.1} Q${X} ${y0+u*1.1} ${X} ${y0+u*.2} Q${X} ${y0+u*1.1} ${X+u*.7} ${y0+u*1.1} Q${X+u*1.4} ${y0+u*1.1} ${X+u*1.4} ${y0}`);
   return P;
 }
 function catSVG(s){
@@ -315,7 +301,6 @@ function paint(){
   document.querySelectorAll(".sw button").forEach(x=>x.setAttribute("aria-pressed",S[x.dataset.k]==x.dataset.v));
   SL.forEach(([k])=>$("sl-"+k).value=S[k]);
   TG.forEach(([k])=>$("tg-"+k).setAttribute("aria-pressed",!!S[k]));
-  MOUTHS.forEach(([k])=>$("mo-"+k).setAttribute("aria-pressed",(S.mouth||"none")===k));
   if($("catname").value!==S.name)$("catname").value=S.name;
   window.claude?.hot?.snapshot?.(()=>({S,hist:hist.slice(-20)}));
 }
@@ -335,8 +320,6 @@ $("sliders").addEventListener("change",()=>{sliding=false});
 $("toggles").innerHTML=TG.map(([k,l])=>`<button type="button" id="tg-${k}">${l}</button>`).join("");
 $("toggles").onclick=e=>{const b=e.target.closest("button");if(b){const k=b.id.slice(3);set({[k]:!S[k]})}};
 $("catname").addEventListener("input",e=>{S={...S,name:e.target.value};window.claude?.hot?.snapshot?.(()=>({S,hist}))});
-$("mouths").innerHTML=MOUTHS.map(([k,l])=>`<button type="button" id="mo-${k}">${l}</button>`).join("");
-$("mouths").onclick=e=>{const b=e.target.closest("button");if(b)set({mouth:b.id.slice(3)})};
 const hosted=!window.claude&&self===top,fname=()=>`nohito-cat${S.name?"-"+S.name.replace(/[\\/:*?"<>|]/g,""):""}.png`;
 if(hosted){$("png").hidden=false;
   try{if(navigator.canShare?.({files:[new File([""],"a.png",{type:"image/png"})]}))$("share").hidden=false}catch(e){}}
@@ -346,7 +329,7 @@ $("undo").onclick=()=>{if(hist.length){S=hist.pop();paint()}};
 $("reset").onclick=()=>set({...DEF,name:S.name});
 const pick=a=>a[Math.floor(Math.random()*a.length)],rn=(a,z)=>Math.round(a+Math.random()*(z-a));
 $("rand").onclick=()=>{let no=pick(PAL),hito=pick(PAL),bg=pick(BGS);while(no===bg)no=pick(PAL);while(hito===bg)hito=pick(PAL);
-  set({font:rn(0,FONTS.length-1),no,hito,bg,es:rn(100,170),gap:rn(85,130),hs:rn(100,180),hy:rn(-15,40),tilt:rn(-12,12),ears:Math.random()<.7,whisk:Math.random()<.5,cheek:Math.random()<.4,mirror:Math.random()<.3,mouth:pick(MOUTHS)[0]})};
+  set({font:rn(0,FONTS.length-1),no,hito,bg,es:rn(100,170),gap:rn(85,130),hs:rn(100,180),hy:rn(-15,40),tilt:rn(-12,12),ears:Math.random()<.7,whisk:Math.random()<.5,cheek:Math.random()<.4,mirror:Math.random()<.3})};
 function drawFavs(){
   $("favs").innerHTML=favs.map((f,i)=>`<figure><button class="open" type="button" data-i="${i}" aria-label="${esc(f.name||"名なしのネコ")}をひらく"><svg viewBox="0 0 400 400">${catSVG(f)}</svg></button><figcaption>${esc(f.name||"名なしのネコ")}</figcaption><button class="del" type="button" data-d="${i}" aria-label="削除">×</button></figure>`).join("");
   $("favempty").hidden=favs.length>0;
