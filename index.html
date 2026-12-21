@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラジオの人のラジオ</title>
+<meta name="claude:search" content="広島FMの社員2人による雑談ポッドキャスト「ラジオの人のラジオ」の番組ホームページ。radiko・Spotify・Apple Podcasts へのリンク、番組紹介、最新エピソード一覧、お便りの送り先が載っている。ロゴの「の人の」をネコの顔に見立て、書体や色を変えて自分好みのネコを作れるミニゲーム付き。ピンク地に茶色の丸ゴシックの、ポップなファンサイト風のページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&family=Kosugi+Maru&family=Dela+Gothic+One&family=Hachi+Maru+Pop&family=Yusei+Magic&family=DotGothic16&family=Rampart+One&family=Reggae+One&family=Potta+One&family=Klee+One:wght@600&family=Yuji+Syuku&family=Kaisei+Decol:wght@700&family=RocknRoll+One&family=Stick&family=Mochiy+Pop+One&text=%E3%81%AE%E4%BA%BA&display=block">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe4e4,#24170b);--bg2:light-dark(#fff6f4,#2f1f10);--ink:light-dark(#3a2a06,#fbe9dc);--sub:light-dark(#6d5a48,#d6bfae);
+--no:light-dark(#413002,#f3d9b4);--hito:light-dark(#97673a,#e2a56a);--tan:#c59557;--gray:light-dark(#545454,#cfc6bf);--line:light-dark(#f0c6c2,#4a3420);--card:light-dark(#fff,#33230f);--pink:#f48b9a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4.4vw,44px);color:var(--no)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--sub);margin:.6em 0 0;max-width:40em}
+button,.btn{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:8px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
+nav .brand{font-weight:800;text-decoration:none;color:var(--no);white-space:nowrap;display:flex;align-items:center;gap:8px}
+nav .brand svg{width:40px;height:40px}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-weight:800;font-size:15px;color:var(--sub);padding:10px 12px;border-radius:999px}
+nav .links a:hover{background:var(--card);color:var(--no)}
+@media(max-width:640px){nav .brand span{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}
+.logo{position:relative}
+.logo img{width:100%;height:auto;max-width:520px;display:block;margin:0 auto;border-radius:28px;box-shadow:0 18px 40px -18px rgba(90,40,20,.45)}
+.logo .tip{position:relative;display:table;margin:18px auto 0;background:var(--card);color:var(--no);font-weight:800;padding:10px 16px;border-radius:18px;font-size:15px;box-shadow:0 8px 20px -10px rgba(90,40,20,.5);text-decoration:none}
+.logo .tip::before{content:"";position:absolute;left:calc(50% - 10px);top:-10px;border:10px solid transparent;border-top:0;border-bottom-color:var(--card)}
+.hero h1{font-size:clamp(36px,6vw,60px);color:var(--no);letter-spacing:.02em}
+.hero h1 small{display:block;font-size:.32em;color:var(--tan);letter-spacing:.06em;margin-top:.6em;font-weight:800}
+.hero p{margin:1em 0 0}
+.listen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.listen a{border-radius:18px;padding:14px 12px;flex-direction:column;gap:2px;color:#fff;font-size:16px;line-height:1.25;text-align:center}
+.listen a span{font-size:12px;font-weight:500;opacity:.9}
+.listen .rk{background:#0b7fc2}.listen .sp{background:#1a9e4b}.listen .ap{background:#8f3fd1}
+.listen a:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.sub-links{margin-top:14px;font-size:15px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 18px}
+.sub-links a{font-weight:800;color:var(--hito)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.logo img{max-width:360px}}
+@media(max-width:420px){.listen{grid-template-columns:minmax(0,1fr)}}
+
+/* cat game */
+.game{background:var(--bg2)}
+.game .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:start}
+.stage{position:sticky;top:76px;background:var(--card);border-radius:28px;padding:16px;box-shadow:0 14px 34px -22px rgba(90,40,20,.5)}
+.stage svg{display:block;width:100%;height:auto;border-radius:18px}
+.stage .nm{display:flex;gap:8px;margin-top:12px}
+.stage input{flex:1;font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:14px;padding:8px 12px;min-height:44px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{background:var(--bg);color:var(--no)}
+.acts .main{background:var(--hito);color:#fff}
+.panel{display:grid;gap:22px}
+.panel h3{font-size:17px;color:var(--no);margin-bottom:10px}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.fonts button{background:var(--card);color:var(--no);border-radius:14px;font-weight:400;font-size:26px;padding:6px 4px;min-height:58px;border:2px solid transparent;line-height:1.1}
+.fonts button[aria-pressed=true]{border-color:var(--hito);background:var(--bg)}
+.colors{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:center;gap:8px}
+.crow b{font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--hito)}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.sliders label{display:grid;font-size:15px;font-weight:800}
+.sliders input{width:100%;accent-color:var(--hito);height:32px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.toggles button{background:var(--card);color:var(--sub);border:2px solid var(--line)}
+.toggles button[aria-pressed=true]{background:var(--hito);color:#fff;border-color:var(--hito)}
+.fav{margin-top:34px}
+.fav h3{font-size:20px;color:var(--no)}
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
+.favs figure{margin:0;background:var(--card);border-radius:18px;padding:8px;position:relative}
+.favs figure button.open{all:unset;cursor:pointer;display:block;border-radius:12px;overflow:hidden}
+.favs svg{display:block;width:100%;height:auto}
+.favs figcaption{font-size:14px;font-weight:800;text-align:center;padding-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favs .del{position:absolute;top:2px;right:2px;min-height:36px;width:36px;padding:0;background:var(--card);color:var(--sub);font-size:18px}
+.empty{color:var(--sub);font-size:15px;margin-top:10px}
+@media(max-width:820px){.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.facts div{background:var(--card);border-radius:18px;padding:14px}
+.facts b{display:block;font-size:clamp(22px,3vw,30px);color:var(--hito);line-height:1.2}
+.facts span{font-size:14px;color:var(--sub)}
+.cast{display:grid;gap:12px}
+.cast article{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:12px}
+.cast svg{width:96px;height:96px;border-radius:16px}
+.cast h3{font-size:22px;color:var(--no)}
+.cast p{margin:2px 0 0;font-size:15px;color:var(--sub)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* episodes */
+.eps{background:var(--no);color:light-dark(#fbe9dc,#24170b)}
+.eps h2{color:light-dark(#ffe4e4,#3a2a06)}
+.eps .lead{color:light-dark(#e6cdb6,#5a4433)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px;padding:0;list-style:none}
+.list li{background:light-dark(#54400f,#f7e4cf);border-radius:20px;padding:16px 18px;display:grid;gap:6px}
+.list .meta{font-size:14px;opacity:.85;display:flex;gap:12px;flex-wrap:wrap}
+.list .no{font-weight:800;color:var(--tan)}
+.list h3{font-size:19px;line-height:1.35}
+.list h3 a{text-decoration:none}.list h3 a:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.tags li{background:none;padding:2px 10px;border-radius:999px;border:1px solid light-dark(rgba(255,228,228,.35),rgba(58,42,6,.3));font-size:13px}
+.note{font-size:13px;opacity:.75;margin-top:16px}
+@media(max-width:760px){.list{grid-template-columns:minmax(0,1fr)}}
+
+/* letters */
+.mail .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.mail a.box{display:block;text-decoration:none;background:var(--card);border-radius:24px;padding:22px;box-shadow:0 14px 30px -24px rgba(90,40,20,.6)}
+.mail a.box b{font-size:clamp(24px,3.4vw,34px);color:var(--hito);display:block;line-height:1.2}
+.mail a.box span{color:var(--sub);font-size:15px}
+@media(max-width:640px){.mail .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);text-align:center;border-top:1px solid var(--line)}
+
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+.blink .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg id="navcat" viewBox="0 0 400 400" aria-hidden="true"></svg><span>ラジオの人のラジオ</span></a>
+  <div class="links">
+    <a href="#listen">聴く</a><a href="#cat">ネコをつくる</a><a href="#about">番組について</a><a href="#episodes">エピソード</a><a href="#mail">お便り</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="logo">
+    <img src="logo.png" alt="番組ロゴ。上に「ラジオ」、中央に大きく「の人の」、下に「ラジオ」とマイクの絵" width="720" height="720">
+    <a class="tip" href="#cat">「の人の」、ネコに見えません？</a>
+  </div>
+  <div id="listen">
+    <h1>ラジオの人のラジオ<small>The radio insider - and family life</small></h1>
+    <p>地方のラジオ局・広島FMで働く会社員、制作の中川と営業の馬場による雑談系ポッドキャスト。地方の会社員、子育て世代が日々感じたことをおしゃべりしていきます。きっとたまには役に立つ話、共感してもらえる話もあるはずです。</p>
+    <div class="listen">
+      <a class="btn rk" href="https://radiko.jp/podcast/channels/1d7da4b1-a80f-41b2-a560-d0efb791a5b8">radiko<span>ポッドキャスト</span></a>
+      <a class="btn sp" href="https://open.spotify.com/show/1NAa9pODGyWLgcbb8rpYKA">Spotify<span>音声・動画</span></a>
+      <a class="btn ap" href="https://podcasts.apple.com/jp/podcast/id1811479071">Apple<span>Podcasts</span></a>
+    </div>
+    <div class="sub-links">
+      <a href="https://listen.style/p/hfmradioinsider">LISTEN（文字起こし）</a>
+      <a href="https://feed.sonicbowl.cloud/rss/4effabd6-c4cf-464f-a658-f878d1dd9537/">RSS</a>
+      <a href="https://x.com/hfmradioinsider">X @hfmradioinsider</a>
+    </div>
+  </div>
+</div></header>
+
+<section class="band game" id="cat"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2>「の人の」でネコをつくる</h2>
+      <p class="lead">「の」が目、「人」が鼻と口。書体と色を変えて、あなたのお気に入りのネコを見つけてください。</p>
+    </div>
+  </div>
+  <div class="studio">
+    <div class="stage">
+      <svg id="big" viewBox="0 0 400 400" role="img" aria-label="作ったネコの顔"></svg>
+      <div class="nm"><input id="catname" maxlength="16" placeholder="ネコの名前" aria-label="ネコの名前"></div>
+      <div class="acts">
+        <button class="main" id="save" type="button">お気に入りに保存</button>
+        <button id="rand" type="button">おまかせ</button>
+        <button id="undo" type="button">ひとつ戻す</button>
+        <button id="reset" type="button">ロゴのネコに戻す</button>
+        <button id="png" type="button" hidden>画像で保存</button>
+        <button id="share" type="button" hidden>画像をシェア</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div><h3>書体</h3><div class="fonts" id="fonts"></div></div>
+      <div><h3>色</h3><div class="colors" id="colors"></div></div>
+      <div><h3>かたち</h3><div class="sliders" id="sliders"></div></div>
+      <div><h3>くち</h3><div class="toggles" id="mouths"></div></div>
+      <div><h3>かざり</h3><div class="toggles" id="toggles"></div></div>
+    </div>
+  </div>
+  <div class="fav">
+    <h3>お気に入りのネコ</h3>
+    <div class="favs" id="favs"></div>
+    <p class="empty" id="favempty">まだありません。気に入ったネコができたら「お気に入りに保存」。このブラウザの中だけに残ります。</p>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>番組について</h2>
+    <p class="lead">ラジオ局の中の人が、仕事のこと、家族のこと、最近気になったことを、毎週ゆるっと話しています。ゲストを迎える番外編もときどき。</p>
+    <div class="facts">
+      <div><b>毎週水曜</b><span>朝6時ごろ新しい回</span></div>
+      <div><b>15〜25分</b><span>1回の長さ（番外編は長め）</span></div>
+      <div><b>#103</b><span>2026年12月時点</span></div>
+    </div>
+  </div>
+  <div class="cast">
+    <article><svg id="cat1" viewBox="0 0 400 400" aria-hidden="true"></svg><div><h3>中川</h3><p>広島FM 制作。番組を作る側の人。</p></div></article>
+    <article><svg id="cat2" viewBox="0 0 400 400" aria-hidden="true"></svg><div><h3>馬場</h3><p>広島FM 営業。番組を売る側の人。</p></div></article>
+  </div>
+</div></section>
+
+<section class="band eps" id="episodes"><div class="wrap">
+  <h2>最近のエピソード</h2>
+  <p class="lead">タイトルを押すと、その回の配信ページが開きます。</p>
+  <ul class="list" id="list"></ul>
+  <p class="note">2026年12月21日時点の配信一覧より。</p>
+</div></section>
+
+<section class="band mail" id="mail">
+  <div style="max-width:1180px;margin:0 auto">
+    <h2>お便り・感想</h2>
+    <p class="lead">番組で読ませてもらうこともあります。作ったネコの自慢も歓迎です。</p>
+  </div>
+  <div class="wrap">
+    <a class="box" href="https://x.com/search?q=%23%E3%81%AE%E4%BA%BA%E3%81%AE"><b>#の人の</b><span>をつけて X でポスト</span></a>
+    <a class="box" href="https://forms.gle/SSAJXxwvbBXsmAEX9"><b>メッセージフォーム</b><span>SNS では送りづらい方はこちらから</span></a>
+  </div>
+</section>
+
+<footer>ラジオの人のラジオ ／ 広島FM</footer>
+
+<script>
+{
+const FONTS=[
+ ["M PLUS Rounded 1c",800,"ロゴ風"],["Zen Maru Gothic",900,"まる"],["Kosugi Maru",400,"ほそまる"],["Dela Gothic One",400,"ふとっちょ"],
+ ["Mochiy Pop One",400,"ポップ"],["Potta One",400,"ふで"],["Hachi Maru Pop",400,"てがき"],["Yusei Magic",400,"マジック"],
+ ["Klee One",600,"えんぴつ"],["Yuji Syuku",400,"しゅくしゅく"],["Kaisei Decol",700,"明朝"],["Reggae One",400,"レゲエ"],
+ ["RocknRoll One",400,"ロック"],["Rampart One",400,"立体"],["DotGothic16",400,"ドット"],["Stick",400,"スティック"]];
+const PAL=["#413002","#97673a","#c59557","#545454","#f48b9a","#e8452c","#0b7fc2","#1a9e4b","#8f3fd1","#f2b705","#ffffff","#111111"];
+const BGS=["#ffe4e4","#fff6f4","#fde7c8","#e6f2ff","#e7f6ea","#efe6ff","#fffbe0","#545454","#413002","#1d2d44"];
+const SL=[["es","目の大きさ",80,190],["gap","目の間隔",70,150],["hs","「人」の大きさ",60,210],["hy","「人」の高さ",-50,70],["tilt","首かしげ",-25,25]];
+const TG=[["ears","耳"],["whisk","ヒゲ"],["cheek","ほっぺ"],["mirror","右目を反転"],["blink","まばたき"]];
+const DEF={font:0,no:"#413002",hito:"#97673a",bg:"#ffe4e4",es:130,gap:104,hs:140,hy:6,tilt:0,round:60,ears:true,whisk:false,cheek:false,mouth:"none",mirror:false,blink:true,name:""};
+let S={...DEF},hist=[],favs=[];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{favs=JSON.parse(localStorage.getItem("nohito-cats")||"[]")}catch(e){favs=[]}
+
+const MOUTHS=[["none","なし"],["omega","ω"],["bero","ω＋ベロ"],["smile","にっこり"],["maru","まる"],["agape","あんぐり"]];
+function parts(s){
+  const [f,w]=FONTS[s.font]||FONTS[0],lx=200-s.gap,rx=200+s.gap,ey=212,hyY=ey+s.hy+s.hs*.42,P=[];
+  if(s.ears)P.push({k:"path",d:`M${lx-58} 136 L${lx-42} 62 L${lx+16} 112 Z M${rx+58} 136 L${rx+42} 62 L${rx-16} 112 Z`,fill:s.no,stroke:s.no,sw:12},
+    {k:"path",d:`M${lx-42} 120 L${lx-35} 86 L${lx-4} 112 Z M${rx+42} 120 L${rx+35} 86 L${rx+4} 112 Z`,fill:"#f48b9a",a:.85});
+  if(s.cheek)P.push({k:"ell",cx:lx-6,cy:ey+s.es*.62,rx:30,ry:18,fill:"#f48b9a",a:.55},{k:"ell",cx:rx+6,cy:ey+s.es*.62,rx:30,ry:18,fill:"#f48b9a",a:.55});
+  if(s.whisk){const y=ey+s.es*.5+12,x0=s.hs*.34+14,L=92;
+    P.push({k:"path",d:[-1,1].map(d=>`M${200+d*x0} ${y} L${200+d*(x0+L)} ${y-12} M${200+d*x0} ${y+16} L${200+d*(x0+L)} ${y+26}`).join(" "),stroke:s.no,sw:6})}
+  const ty=ey+s.es*.36;
+  P.push({k:"text",ch:"の",x:lx,y:ty,size:s.es,fill:s.no,f,w,eye:1},{k:"text",ch:"の",x:rx,y:ty,size:s.es,fill:s.no,f,w,eye:1,flip:s.mirror},
+    {k:"text",ch:"人",x:200,y:hyY,size:s.hs,fill:s.hito,f,w});
+  const m=s.mouth,y0=hyY+s.hs*.05,u=s.hs*.2,sw=Math.max(5,s.hs*.05);
+  if(m==="omega"||m==="bero"){
+    if(m==="bero")P.push({k:"path",d:`M${200-u*.55} ${y0+u*.5} L${200-u*.55} ${y0+u*1.1} A${u*.55} ${u*.55} 0 0 0 ${200+u*.55} ${y0+u*1.1} L${200+u*.55} ${y0+u*.5} Z`,fill:"#f48b9a"});
+    P.push({k:"path",d:`M${200-u*1.5} ${y0} Q${200-u*1.5} ${y0+u*1.2} ${200-u*.75} ${y0+u*1.2} Q200 ${y0+u*1.2} 200 ${y0+u*.2} Q200 ${y0+u*1.2} ${200+u*.75} ${y0+u*1.2} Q${200+u*1.5} ${y0+u*1.2} ${200+u*1.5} ${y0}`,stroke:s.hito,sw})}
+  if(m==="smile")P.push({k:"path",d:`M${200-u*1.6} ${y0+u*.1} Q200 ${y0+u*1.9} ${200+u*1.6} ${y0+u*.1}`,stroke:s.hito,sw});
+  if(m==="maru")P.push({k:"ell",cx:200,cy:y0+u*.75,rx:u*.62,ry:u*.62,stroke:s.hito,sw});
+  if(m==="agape")P.push({k:"ell",cx:200,cy:y0+u*.95,rx:u*.8,ry:u*1,fill:s.no},{k:"ell",cx:200,cy:y0+u*1.45,rx:u*.5,ry:u*.36,fill:"#f48b9a"});
+  return P;
+}
+function catSVG(s){
+  let o=`<rect width="400" height="400" fill="${s.bg}"/><g transform="rotate(${s.tilt} 200 220)">`;
+  for(const p of parts(s)){
+    const paint=`fill="${p.fill||"none"}"${p.stroke?` stroke="${p.stroke}" stroke-width="${p.sw}" stroke-linecap="round" stroke-linejoin="round"`:""}${p.a?` opacity="${p.a}"`:""}`;
+    if(p.k==="path")o+=`<path d="${p.d}" ${paint}/>`;
+    if(p.k==="ell")o+=`<ellipse cx="${p.cx}" cy="${p.cy}" rx="${p.rx}" ry="${p.ry}" ${paint}/>`;
+    if(p.k==="text"){const t=`<text x="${p.flip?-p.x:p.x}" y="${p.y}" text-anchor="middle" font-size="${p.size}" style="font-family:'${p.f}';font-weight:${p.w}" fill="${p.fill}"${p.flip?' transform="scale(-1 1)"':""}>${p.ch}</text>`;o+=p.eye?`<g class="eye">${t}</g>`:t}
+  }
+  return o+`</g>`;
+}
+async function catPNG(s,px=1080){
+  const [f,w]=FONTS[s.font]||FONTS[0];
+  try{await document.fonts.load(`${w} 100px "${f}"`,"の人")}catch(e){}
+  const c=document.createElement("canvas");c.width=c.height=px;const x=c.getContext("2d"),k=px/400;
+  x.scale(k,k);x.fillStyle=s.bg;x.fillRect(0,0,400,400);
+  x.save();x.translate(200,220);x.rotate(s.tilt*Math.PI/180);x.translate(-200,-220);
+  for(const p of parts(s)){
+    x.save();x.globalAlpha=p.a||1;x.lineCap=x.lineJoin="round";
+    if(p.k==="text"){x.font=`${p.w} ${p.size}px "${p.f}"`;x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle=p.fill;
+      if(p.flip){x.scale(-1,1);x.fillText(p.ch,-p.x,p.y)}else x.fillText(p.ch,p.x,p.y)}
+    else{const path=p.k==="path"?new Path2D(p.d):(()=>{const q=new Path2D();q.ellipse(p.cx,p.cy,p.rx,p.ry,0,0,Math.PI*2);return q})();
+      if(p.fill){x.fillStyle=p.fill;x.fill(path)}if(p.stroke){x.strokeStyle=p.stroke;x.lineWidth=p.sw;x.stroke(path)}}
+    x.restore();
+  }
+  x.restore();
+  const dark=/^#(5|4|1|0|2|3)/.test(s.bg);
+  x.fillStyle=dark?"rgba(255,255,255,.85)":"rgba(65,48,2,.75)";x.font=`800 15px "M PLUS Rounded 1c"`;x.textBaseline="alphabetic";
+  x.textAlign="left";if(s.name)x.fillText(s.name,16,386);
+  x.textAlign="right";x.fillText("#の人の",384,386);
+  return new Promise(r=>c.toBlob(r,"image/png"));
+}
+function paint(){
+  const b=$("big");b.innerHTML=catSVG(S);b.classList.toggle("blink",S.blink);
+  $("fonts").querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",i==S.font));
+  document.querySelectorAll(".sw button").forEach(x=>x.setAttribute("aria-pressed",S[x.dataset.k]==x.dataset.v));
+  SL.forEach(([k])=>$("sl-"+k).value=S[k]);
+  TG.forEach(([k])=>$("tg-"+k).setAttribute("aria-pressed",!!S[k]));
+  MOUTHS.forEach(([k])=>$("mo-"+k).setAttribute("aria-pressed",(S.mouth||"none")===k));
+  if($("catname").value!==S.name)$("catname").value=S.name;
+  window.claude?.hot?.snapshot?.(()=>({S,hist:hist.slice(-20)}));
+}
+function set(p,push=true){if(push){hist.push({...S});if(hist.length>40)hist.shift()}S={...S,...p};paint()}
+
+$("fonts").innerHTML=FONTS.map(([f,w,l],i)=>`<button type="button" style="font-family:'${f}';font-weight:${w}" title="${l}" aria-label="書体：${l}" data-i="${i}">の人の</button>`).join("");
+$("fonts").onclick=e=>{const b=e.target.closest("button");if(b)set({font:+b.dataset.i})};
+const swRow=(k,lab,list)=>`<div class="crow"><b>${lab}</b><div class="sw">${list.map(c=>`<button type="button" data-k="${k}" data-v="${c}" style="background:${c}" aria-label="${lab} ${c}"></button>`).join("")}</div></div>`;
+$("colors").innerHTML=swRow("no","目「の」",PAL)+swRow("hito","鼻口「人」",PAL)+swRow("bg","背景",BGS);
+$("colors").onclick=e=>{const b=e.target.closest("button");if(b)set({[b.dataset.k]:b.dataset.v})};
+$("sliders").innerHTML=SL.map(([k,l,a,z])=>`<label for="sl-${k}">${l}<input type="range" id="sl-${k}" min="${a}" max="${z}"></label>`).join("");
+let sliding=false;
+$("sliders").addEventListener("pointerdown",()=>{hist.push({...S});sliding=true});
+$("sliders").addEventListener("keydown",()=>{if(!sliding){hist.push({...S});sliding=true}});
+$("sliders").addEventListener("input",e=>{S={...S,[e.target.id.slice(3)]:+e.target.value};paint()});
+$("sliders").addEventListener("change",()=>{sliding=false});
+$("toggles").innerHTML=TG.map(([k,l])=>`<button type="button" id="tg-${k}">${l}</button>`).join("");
+$("toggles").onclick=e=>{const b=e.target.closest("button");if(b){const k=b.id.slice(3);set({[k]:!S[k]})}};
+$("catname").addEventListener("input",e=>{S={...S,name:e.target.value};window.claude?.hot?.snapshot?.(()=>({S,hist}))});
+$("mouths").innerHTML=MOUTHS.map(([k,l])=>`<button type="button" id="mo-${k}">${l}</button>`).join("");
+$("mouths").onclick=e=>{const b=e.target.closest("button");if(b)set({mouth:b.id.slice(3)})};
+const hosted=!window.claude&&self===top,fname=()=>`nohito-cat${S.name?"-"+S.name.replace(/[\\/:*?"<>|]/g,""):""}.png`;
+if(hosted){$("png").hidden=false;
+  try{if(navigator.canShare?.({files:[new File([""],"a.png",{type:"image/png"})]}))$("share").hidden=false}catch(e){}}
+$("png").onclick=async()=>{const b=await catPNG(S);if(!b)return;const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$("share").onclick=async()=>{const b=await catPNG(S);if(!b)return;try{await navigator.share({files:[new File([b],fname(),{type:"image/png"})],text:"#の人の"})}catch(e){}};
+$("undo").onclick=()=>{if(hist.length){S=hist.pop();paint()}};
+$("reset").onclick=()=>set({...DEF,name:S.name});
+const pick=a=>a[Math.floor(Math.random()*a.length)],rn=(a,z)=>Math.round(a+Math.random()*(z-a));
+$("rand").onclick=()=>{let no=pick(PAL),hito=pick(PAL),bg=pick(BGS);while(no===bg)no=pick(PAL);while(hito===bg)hito=pick(PAL);
+  set({font:rn(0,FONTS.length-1),no,hito,bg,es:rn(100,170),gap:rn(85,130),hs:rn(100,180),hy:rn(-15,40),tilt:rn(-12,12),ears:Math.random()<.7,whisk:Math.random()<.5,cheek:Math.random()<.4,mirror:Math.random()<.3,mouth:pick(MOUTHS)[0]})};
+function drawFavs(){
+  $("favs").innerHTML=favs.map((f,i)=>`<figure><button class="open" type="button" data-i="${i}" aria-label="${esc(f.name||"名なしのネコ")}をひらく"><svg viewBox="0 0 400 400">${catSVG(f)}</svg></button><figcaption>${esc(f.name||"名なしのネコ")}</figcaption><button class="del" type="button" data-d="${i}" aria-label="削除">×</button></figure>`).join("");
+  $("favempty").hidden=favs.length>0;
+}
+$("favs").onclick=e=>{const o=e.target.closest(".open"),d=e.target.closest(".del");
+  if(o)set({...favs[+o.dataset.i]});
+  if(d){favs.splice(+d.dataset.d,1);store();drawFavs()}};
+const store=()=>{try{localStorage.setItem("nohito-cats",JSON.stringify(favs))}catch(e){}};
+$("save").onclick=()=>{favs.unshift({...S});favs=favs.slice(0,24);store();drawFavs();$("save").textContent="保存しました";setTimeout(()=>$("save").textContent="お気に入りに保存",1400)};
+
+/* fixed cats */
+const mini=(id,p)=>{$(id).innerHTML=catSVG({...DEF,...p})};
+mini("navcat",{bg:"transparent"});
+mini("cat1",{font:4,bg:"#fde7c8",whisk:true,cheek:true});
+mini("cat2",{font:1,bg:"#e6f2ff",no:"#545454",hito:"#c59557",tilt:-8});
+
+/* episodes */
+const EPS=[
+ ["#103","小６男児はわからなくていい","2026-12-16","17分","上司の方からお便り/中川さんの持ち込み「子供の衣類」問題/全身真っ黒がおしゃれ/親世代にはわからなくていい","47b3e628-0b8c-49b1-bfe1-87b8d1e9b816"],
+ ["#102","私は好きなものか嫌いなもので出来ている","2026-12-09","16分","可愛げの話/こんなものジャズとは認めません、論争/否定より「好き」を語ろう/アイデンティティ・クライシス","eda6cf25-44e7-41cc-821e-fa209a8f4fb5"],
+ ["#101","助けさせてあげよう","2026-12-02","22分","人は貢献で幸せを感じる/助けて感を出そう/褒めると認めるは違う/40代は誰も褒めてくれない","0d295f64-7768-4432-80cc-1f8ad72798e0"],
+ ["#100","振り返らせて","2026-11-25","28分","ポッドキャストマルシェ楽しかった/1年半やってみて/コーヒー屋さんの新番組は始めます","3fb7d7d5-73d6-4b4a-9869-5268e2497fb5"],
+ ["#99","番外編　違う立場から見るラジオ・ポッドキャスト「読書とおやつ」ゲスト回","2026-11-20","66分","ポッドキャストを始めた経緯/聴いているポッドキャスト/発信中毒とぼーっとする力","895cdf2d-68e9-4f12-befa-955a8bf812f6"],
+ ["#98","カロリー計算するなら広島FMへ","2026-11-18","27分","あすけんでカロリー記録/健康と食べる楽しみ/人間ドックと福利厚生/スタッフ募集中","a52fe1ee-200e-4c77-8bd8-5204b4cfb83a"],
+ ["#97","電車の中で笑顔のあの人は","2026-11-11","16分","しかめっ面より笑顔/江戸っ子な母さん/前の時代の言い回し","48070399-b97c-4e33-98b7-d11e36e957b8"],
+ ["#96","国宝聴いた人探してます","2026-11-04","23分","今さら国宝の話/ソニックはめちゃくちゃ酔う/Audible で聴いた国宝/原作を超える映像化","6f2204f1-28e7-40a1-a5b4-c7c9ece59114"]];
+const W="日月火水木金土";
+$("list").innerHTML=EPS.map(([n,t,d,m,tags,id])=>{const [y,mo,da]=d.split("-").map(Number),wd=W[new Date(y,mo-1,da).getDay()];
+  return `<li><div class="meta"><span class="no">${n}</span><span>${y}年${mo}月${da}日（${wd}）</span><span>${m}</span></div>
+  <h3><a href="https://hiroshimafm.podcast.sonicbowl.cloud/podcast/936e4cc2-1003-485a-85e5-8e0e2fff8310/episode/${id}/">${esc(t)}</a></h3>
+  <ul class="tags">${tags.split("/").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`}).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#list",EPS.map(([n,t,d,m,tags,id])=>({回:n,タイトル:t,配信日:d,長さ:m,話題:tags,URL:`https://hiroshimafm.podcast.sonicbowl.cloud/podcast/936e4cc2-1003-485a-85e5-8e0e2fff8310/episode/${id}/`}))));
+
+drawFavs();
+const start=d=>{if(d?.S)S={...DEF,...d.S};if(d?.hist)hist=d.hist;paint()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+document.fonts?.ready.then(paint);
+}
+</script>
+</body>
+</html>
